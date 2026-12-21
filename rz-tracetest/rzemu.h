@@ -71,6 +71,9 @@ class RizinEmulator {
 			this->prettify_il = value;
 		}
 		void SetMem(SerializedTrace::TraceContainerReader &trace);
+		bool IsBreaked() const {
+			return rz_interrupt_is_breaked(core->intr);
+		}
 		std::map<std::string, int> get_post_op_map(const std_frame &sf);
 };
 

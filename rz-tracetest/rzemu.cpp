@@ -385,7 +385,7 @@ FrameCheckResult RizinEmulator::RunFrame(ut64 index, frame *f, std::optional<ut6
 	//////////////////////////////////////////
 	// Execute op
 
-	RzAnalysisILStepResult sr = rz_analysis_il_vm_step(core->analysis, vm.get(), reg.get());
+	RzAnalysisILStepResult sr = rz_analysis_il_vm_step(core->analysis, vm.get(), reg.get(), core->cons);
 	if (sr != RZ_ANALYSIS_IL_STEP_RESULT_SUCCESS) {
 		print_disasm();
 		printf("Step failed: ");

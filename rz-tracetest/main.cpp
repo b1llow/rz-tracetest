@@ -137,7 +137,7 @@ int main(int argc, const char *argv[]) {
 	printf("\nCompare frames...\n");
 	ut64 n = trace.get_num_frames();
 	ut64 total = 0;
-	while (cur_frame && !rz_cons_is_breaked() && count) {
+	while (cur_frame && !r.IsBreaked() && count) {
 		std::unique_ptr<frame> next_frame = trace.end_of_trace() ? nullptr : trace.get_frame();
 		std::optional<ut64> next_pc = std::nullopt;
 		if (next_frame && next_frame->has_std_frame()) {
